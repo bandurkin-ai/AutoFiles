@@ -214,7 +214,7 @@ public class FilesActivity extends Activity {
         LinearLayout bt = new LinearLayout(this);
         bt.setOrientation(LinearLayout.VERTICAL);
         bt.setPadding(dp(14), 0, 0, 0);
-        bt.addView(Ui.text(this, "Файлы", 24, Ui.TEXT, true));
+        bt.addView(Ui.text(this, "AutoFiles", 24, Ui.TEXT, true));
         TextView sub = Ui.text(this, "Highlander · Desay SV", 13, Ui.TEXT_3, false);
         sub.setPadding(0, dp(4), 0, 0);
         bt.addView(sub);

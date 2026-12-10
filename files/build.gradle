@@ -3,12 +3,17 @@ plugins {
 }
 
 // Файловый менеджер для магнитолы. Код TimeProbe встроен из модуля :app (общие исходники).
+// Имя APK-файла: AutoFiles-release.apk
+base {
+    archivesName = 'AutoFiles'
+}
+
 android {
     namespace 'ru.diag.hufiles'
     compileSdk 35
 
     defaultConfig {
-        applicationId 'ru.diag.hufiles'
+        applicationId 'ru.diag.autofiles'
         minSdk 24
         targetSdk 30
         versionCode 1

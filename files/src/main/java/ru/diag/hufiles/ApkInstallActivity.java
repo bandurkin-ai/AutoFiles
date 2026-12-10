@@ -53,7 +53,7 @@ import java.util.Locale;
  */
 public class ApkInstallActivity extends Activity {
 
-    private static final String ACTION_RESULT = "ru.diag.hufiles.APK_INSTALL_RESULT";
+    private static final String ACTION_RESULT = "ru.diag.autofiles.APK_INSTALL_RESULT";
     private static final String APK_MIME = "application/vnd.android.package-archive";
 
     private enum State { LOADING, READY, NEED_PERMISSION, COPYING, CONFIRM, DONE, ERROR }

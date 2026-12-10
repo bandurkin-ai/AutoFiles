@@ -83,7 +83,7 @@
 python -I .\tools\scan_dump.py .\путь\к\partitions_*
 ```
 
-## Файлы HU (HU_Files.apk)
+## AutoFiles (AutoFiles.apk)
 
 Файловый менеджер для экрана магнитолы со встроенным TimeProbe (карточка «TimeProbe» слева внизу).
 Копировать, переместить, переименовать, удалить, создать папку; при совпадении имён: заменить / пропустить / оставить оба.
@@ -101,9 +101,11 @@ python -I .\tools\scan_dump.py .\путь\к\partitions_*
 
 Если магнитола спросит разрешение «Установка неизвестных приложений», окно ведёт на этот экран кнопкой «Разрешить».
 
-Ставить что-то одно: HU_Files.apk (TimeProbe внутри) или TimeProbe.apk. Если стоят оба, оба пишут журналы.
+TimeProbe встроен в AutoFiles; отдельный TimeProbe.apk больше не выпускается.
 
-## Куда пишутся журналы (с версии с HU_Files)
+Пакет: `ru.diag.autofiles`. Это отдельное приложение: старые «Файлы HU» (`ru.diag.hufiles`) нужно удалить вручную.
+
+## Куда пишутся журналы (с версии с AutoFiles)
 
 Каждый запуск процесса — новая папка с номером, одновременно в двух местах:
 
@@ -113,7 +115,7 @@ python -I .\tools\scan_dump.py .\путь\к\partitions_*
 Для корня флешки нужен доступ «ко всем файлам». Если экрана выдачи на магнитоле нет и su не сработал:
 
 ```powershell
-adb shell appops set --uid ru.diag.hufiles MANAGE_EXTERNAL_STORAGE allow
+adb shell appops set --uid ru.diag.autofiles MANAGE_EXTERNAL_STORAGE allow
 ```
 
 Без доступа журнал на флешке идёт в `<флешка>\Android\data\<пакет>\files\Logs\<N>\` (это видно в статусе TimeProbe).

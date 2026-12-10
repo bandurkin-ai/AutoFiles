@@ -121,6 +121,8 @@ final class Glyph extends Drawable {
             case "info":
                 q.addCircle(12, 12, 8.5f, Path.Direction.CW);
                 q.moveTo(12, 11); q.lineTo(12, 16); c.drawCircle(12, 8, 1.2f, fill); break;
+            case "play":   // открыть приложение
+                q.moveTo(8, 5); q.lineTo(19, 12); q.lineTo(8, 19); q.close(); break;
             default:
                 q.addRoundRect(new RectF(5, 5, 19, 19), 3, 3, Path.Direction.CW);
         }

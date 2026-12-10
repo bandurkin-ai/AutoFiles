@@ -368,6 +368,7 @@ public class FilesActivity extends Activity {
         addAction(actionBar, "move", "Переместить", Ui.TEXT, new Runnable() { public void run() { toClip(true); } });
         addAction(actionBar, "rename", "Переименовать", Ui.TEXT, new Runnable() { public void run() { rename(); } });
         addAction(actionBar, "delete", "Удалить", Ui.DANGER, new Runnable() { public void run() { delete(); } });
+        addAction(actionBar, "download", "Установить", Ui.OK, new Runnable() { public void run() { installApks(selectedFiles()); } });
         FrameLayout.LayoutParams ab = new FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
         ab.bottomMargin = dp(24);
         actionBar.setVisibility(View.GONE);
@@ -617,6 +618,10 @@ public class FilesActivity extends Activity {
             return;
         }
         String ext = ext(f.getName());
+        if ("apk".equals(ext)) {
+            installApks(Collections.singletonList(f));
+            return;
+        }
         String mime = MimeTypeMap.getSingleton().getMimeTypeFromExtension(ext);
         Intent i = new Intent(Intent.ACTION_VIEW).setDataAndType(Uri.fromFile(f), mime != null ? mime : "*/*")
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_GRANT_READ_URI_PERMISSION);
@@ -674,6 +679,7 @@ public class FilesActivity extends Activity {
                 v.setEnabled(selected.size() == 1);
                 v.setAlpha(selected.size() == 1 ? 1f : 0.35f);
             }
+            if ("download".equals(v.getTag())) v.setVisibility(sel && allApk() ? View.VISIBLE : View.GONE);
         }
         clipBar.setVisibility(!sel && !clip.isEmpty() ? View.VISIBLE : View.GONE);
         if (!clip.isEmpty()) {
@@ -684,6 +690,22 @@ public class FilesActivity extends Activity {
     }
 
     // ================================================================ действия
+
+    private boolean allApk() {
+        for (String s : selected) {
+            File f = new File(s);
+            if (f.isDirectory() || !"apk".equals(ext(f.getName()))) return false;
+        }
+        return !selected.isEmpty();
+    }
+
+    /** Окно установки APK под экран магнитолы; несколько файлов ставятся по очереди. */
+    private void installApks(List<File> files) {
+        String[] paths = new String[files.size()];
+        for (int i = 0; i < paths.length; i++) paths[i] = files.get(i).getAbsolutePath();
+        clearSelection();
+        startActivity(new Intent(this, ApkInstallActivity.class).putExtra("paths", paths));
+    }
 
     private void toClip(boolean move) {
         clip.clear();

@@ -99,6 +99,34 @@ final class Ui {
         return l;
     }
 
+    /**
+     * Крупная кнопка на всю ширину колонки для экранов-«мастеров» (установка APK):
+     * высота heightDp (72–96 dp), подпись 22 sp, иконка 32 dp. Попасть пальцем можно не глядя.
+     */
+    static LinearLayout big(Context c, String glyph, String label, int fg, int bg, int stroke, int heightDp) {
+        LinearLayout l = new LinearLayout(c);
+        l.setOrientation(LinearLayout.HORIZONTAL);
+        l.setGravity(Gravity.CENTER);
+        l.setPadding(dp(c, 20), 0, dp(c, 20), 0);
+        l.setMinimumHeight(dp(c, heightDp));
+        GradientDrawable g = stroke != 0 ? roundStroke(bg, stroke, dp(c, 20), dp(c, 2)) : round(bg, dp(c, 20));
+        l.setBackground(press(g, dp(c, 20)));
+        l.setClickable(true);
+        l.setFocusable(true);
+        if (glyph != null) {
+            View ic = new View(c);
+            ic.setBackground(new Glyph(glyph, fg, dp(c, 2.6f)));
+            LinearLayout.LayoutParams ip = new LinearLayout.LayoutParams(dp(c, 32), dp(c, 32));
+            ip.rightMargin = dp(c, 14);
+            l.addView(ic, ip);
+        }
+        TextView t = text(c, label, 22, fg, true);
+        t.setSingleLine(true);
+        t.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        l.addView(t);
+        return l;
+    }
+
     /** Квадратная кнопка-иконка 56×56. */
     static View iconButton(Context c, String glyph, int fg) {
         View v = new View(c);

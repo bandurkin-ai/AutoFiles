@@ -13,7 +13,7 @@ android {
     compileSdk 35
 
     defaultConfig {
-        applicationId 'ru.diag.hufiles'
+        applicationId 'ru.diag.autofiles'
         minSdk 24
         targetSdk 30
         versionCode 1

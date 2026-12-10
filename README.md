@@ -103,7 +103,7 @@ python -I .\tools\scan_dump.py .\путь\к\partitions_*
 
 TimeProbe встроен в AutoFiles; отдельный TimeProbe.apk больше не выпускается.
 
-Имя пакета осталось `ru.diag.hufiles`, поэтому AutoFiles обновляет ранее установленные «Файлы HU» (при той же подписи).
+Пакет: `ru.diag.autofiles`. Это отдельное приложение: старые «Файлы HU» (`ru.diag.hufiles`) нужно удалить вручную.
 
 ## Куда пишутся журналы (с версии с AutoFiles)
 
@@ -115,7 +115,7 @@ TimeProbe встроен в AutoFiles; отдельный TimeProbe.apk боль
 Для корня флешки нужен доступ «ко всем файлам». Если экрана выдачи на магнитоле нет и su не сработал:
 
 ```powershell
-adb shell appops set --uid ru.diag.hufiles MANAGE_EXTERNAL_STORAGE allow
+adb shell appops set --uid ru.diag.autofiles MANAGE_EXTERNAL_STORAGE allow
 ```
 
 Без доступа журнал на флешке идёт в `<флешка>\Android\data\<пакет>\files\Logs\<N>\` (это видно в статусе TimeProbe).

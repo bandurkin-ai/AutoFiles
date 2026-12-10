@@ -28,7 +28,7 @@
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
 
     <application
-        android:label="Файлы HU"
+        android:label="AutoFiles"
         android:icon="@android:drawable/ic_menu_agenda"
         android:requestLegacyExternalStorage="true"
         android:allowBackup="false"

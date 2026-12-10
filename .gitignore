@@ -1,0 +1,21 @@
+# сборка
+build/
+.gradle/
+*.apk
+*.aab
+*.iml
+.idea/
+captures/
+
+# локальные пути и ключи
+local.properties
+*.jks
+*.keystore
+
+# журналы и дампы с магнитолы (личные данные: серийники, MAC, Wi-Fi)
+/TimeProbe/
+/Logs/
+*.log
+partitions_*/
+*.img
+*.bin

@@ -1,0 +1,35 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'ru.diag.timeprobe'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'ru.diag.timeprobe'
+        // Магнитолы на SA8155P обычно на Android 9-12, берём с запасом вниз.
+        minSdk 24
+        targetSdk 30   // 30: нужен для доступа «ко всем файлам» (запись в корень флешки)
+        versionCode 1
+        versionName '1.0'
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            // Подписываем debug-ключом, чтобы APK можно было сразу ставить.
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}

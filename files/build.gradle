@@ -1,0 +1,40 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Файловый менеджер для магнитолы. Код TimeProbe встроен из модуля :app (общие исходники).
+android {
+    namespace 'ru.diag.hufiles'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'ru.diag.hufiles'
+        minSdk 24
+        targetSdk 30
+        versionCode 1
+        versionName '1.0'
+    }
+
+    sourceSets {
+        main {
+            java.srcDirs += ['../app/src/main/java']
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
